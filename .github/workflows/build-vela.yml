@@ -31,34 +31,26 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  macos:
-    name: Build macOS (${{ matrix.target }})
-    if: ${{ inputs.macos && (inputs.macos_arch == 'both' || inputs.macos_arch == matrix.arch) }}
-    runs-on: ${{ matrix.os }}
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - target: aarch64-apple-darwin
-            os: macos-15
-            arch: arm64
-          - target: x86_64-apple-darwin
-            os: macos-26-intel
-            arch: x64
-    steps:
+  macos-arm64:
+    name: Build macOS (arm64)
+    if: ${{ inputs.macos && inputs.macos_arch != 'x64' }}
+    runs-on: macos-15
+    env:
+      TARGET: aarch64-apple-darwin
+    steps: &macos-steps
       - name: Checkout Repository
         uses: actions/checkout@v7
 
       - name: Install Rust
         uses: dtolnay/rust-toolchain@1.100.1
         with:
-          targets: ${{ matrix.target }}
+          targets: ${{ env.TARGET }}
 
       - name: Rust Cache
         uses: Swatinem/rust-cache@v2
         with:
           prefix-key: 'v1-rust'
-          shared-key: 'vela-macos-${{ matrix.target }}'
+          shared-key: 'vela-macos-${{ env.TARGET }}'
           workspaces: |
             . -> target
           cache-all-crates: true
@@ -78,20 +70,28 @@ jobs:
       - name: Install dependencies
         run: |
           pnpm i
-          pnpm run prebuild ${{ matrix.target }}
+          pnpm run prebuild ${{ env.TARGET }}
 
       - name: Tauri build
         env:
           NODE_OPTIONS: '--max_old_space_size=4096'
-        run: pnpm build --target ${{ matrix.target }} --bundles dmg
+        run: pnpm build --target ${{ env.TARGET }} --bundles dmg
 
       - name: Upload Artifacts (macOS)
         uses: actions/upload-artifact@v7
         with:
           archive: false
-          name: vela-macos-${{ matrix.target }}
-          path: target/${{ matrix.target }}/release/bundle/dmg/*.dmg
+          name: vela-macos-${{ env.TARGET }}
+          path: target/${{ env.TARGET }}/release/bundle/dmg/*.dmg
           if-no-files-found: error
+
+  macos-x64:
+    name: Build macOS (x64)
+    if: ${{ inputs.macos && inputs.macos_arch != 'arm64' }}
+    runs-on: macos-26-intel
+    env:
+      TARGET: x86_64-apple-darwin
+    steps: *macos-steps
 
   windows:
     name: Build Windows (x64)
