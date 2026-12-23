@@ -44,7 +44,7 @@ impl NetworkManager {
         user_agent: Option<String>,
         accept_invalid_certs: bool,
     ) -> Result<NetworkClient> {
-        let user_agent = user_agent.or_else(|| Some(format!("clash-verge/v{}", env!("CARGO_PKG_VERSION"))));
+        let user_agent = user_agent.or_else(|| Some(format!("vela/v{}", env!("CARGO_PKG_VERSION"))));
         NetworkClient::builder()
             .proxy(Self::proxy_url(proxy_type).await)
             .user_agent(user_agent)
@@ -75,7 +75,7 @@ impl NetworkManager {
         max_bytes: usize,
         on_chunk: &(dyn Fn(usize, Option<u64>) + Sync),
     ) -> Result<Vec<u8>> {
-        let user_agent = format!("clash-verge/v{}", env!("CARGO_PKG_VERSION"));
+        let user_agent = format!("vela/v{}", env!("CARGO_PKG_VERSION"));
         self.create_client(proxy_type, None, Some(user_agent), false)
             .await?
             .get_bytes(url, stall_secs, max_bytes, on_chunk)

@@ -103,10 +103,10 @@ const handlers: Record<string, () => unknown> = {
     ],
   }),
   get_clash_info: () => ({
-    mixed_port: 7897,
+    mixed_port: 41873,
     socks_port: 0,
     port: 0,
-    server: '127.0.0.1:9097',
+    server: '127.0.0.1:41879',
     secret: null,
   }),
   get_runtime_config: () => null,
@@ -125,7 +125,7 @@ const handlers: Record<string, () => unknown> = {
   }),
   get_sidecar_failure: () => null,
   get_pending_failures: () => [],
-  'plugin:mihomo|get_configs': () => ({ mode: 'rule', 'mixed-port': 7897 }),
+  'plugin:mihomo|get_configs': () => ({ mode: 'rule', 'mixed-port': 41873 }),
   'plugin:mihomo|get_rule_providers': () => ({ providers: {} }),
   'plugin:mihomo|get_rules': () => ({ rules: [] }),
 }

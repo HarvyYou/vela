@@ -869,7 +869,7 @@ mod tests {
     fn pac_mode_target() -> Sysproxy {
         Sysproxy {
             enable: false,
-            ..global_target(7897)
+            ..global_target(41873)
         }
     }
 
@@ -883,8 +883,8 @@ mod tests {
     #[test]
     fn a_proxy_the_os_already_points_at_needs_no_write() {
         assert!(target_is_already_in_place(
-            &holding_global(7897),
-            &global_target(7897),
+            &holding_global(41873),
+            &global_target(41873),
             &pac_off()
         ));
     }
@@ -892,8 +892,8 @@ mod tests {
     #[test]
     fn a_proxy_pointing_at_a_different_port_still_has_to_be_written() {
         assert!(!target_is_already_in_place(
-            &holding_global(7897),
-            &global_target(7898),
+            &holding_global(41873),
+            &global_target(41874),
             &pac_off()
         ));
     }
@@ -940,7 +940,7 @@ mod tests {
             &stranded,
             &Sysproxy {
                 enable: false,
-                ..global_target(7897)
+                ..global_target(41873)
             },
             &pac_off()
         ));
@@ -955,7 +955,7 @@ mod tests {
             &os_holds_nothing,
             &Sysproxy {
                 enable: false,
-                ..global_target(7897)
+                ..global_target(41873)
             },
             &pac_off()
         ));
@@ -965,7 +965,7 @@ mod tests {
     fn a_target_of_nothing_asks_whether_the_os_holds_nothing() {
         let nothing_wanted = Sysproxy {
             enable: false,
-            ..global_target(7897)
+            ..global_target(41873)
         };
 
         assert!(target_is_already_in_place(
@@ -974,7 +974,7 @@ mod tests {
             &pac_off()
         ));
         assert!(!target_is_already_in_place(
-            &holding_global(7897),
+            &holding_global(41873),
             &nothing_wanted,
             &pac_off()
         ));

@@ -13,7 +13,7 @@ const getUserAgentPromise = () =>
     .then(([name, version]) => `${name}/${version}`)
     .catch((error) => {
       console.debug('Failed to build User-Agent, fallback to default', error)
-      return 'clash-verge-rev'
+      return 'vela'
     }))
 
 const extractErrorMessage = (error: unknown): string | null =>

@@ -56,7 +56,7 @@ jobs:
 
           release=$(gh release view "$TAG_NAME" --json body,assets)
           CURRENT_AUTOBUILD_VERSION=$(printf '%s' "$release" | jq -er \
-            --arg prefix "https://github.com/$GITHUB_REPOSITORY/releases/download/$TAG_NAME/Clash.Verge_" '
+            --arg prefix "https://github.com/$GITHUB_REPOSITORY/releases/download/$TAG_NAME/Vela_" '
               [.body | split($prefix)[1:][] |
                 capture("^(?<version>[0-9]+\\.[0-9]+\\.[0-9]+(?:-[0-9A-Za-z.-]+)?\\+autobuild\\.[0-9]{4}\\.[a-f0-9]+)_") |
                 .version] | unique |

@@ -10,11 +10,11 @@ args = ["fmt", "--all", "--check"]
 
 [tasks.desktop-format-check]
 command = "cargo"
-args = ["fmt", "-p", "clash-verge", "--check"]
+args = ["fmt", "-p", "vela", "--check"]
 
 [tasks.desktop-format]
 command = "cargo"
-args = ["fmt", "-p", "clash-verge"]
+args = ["fmt", "-p", "vela"]
 
 [tasks.rust-cross-check]
 env = { RUSTFLAGS = "-D warnings" }
@@ -33,15 +33,15 @@ args = ["scripts/checks/run.mjs", "validate", "${@}"]
 
 [tasks.desktop-check]
 command = "cargo"
-args = ["check", "--locked", "-p", "clash-verge", "--features", "headless"]
+args = ["check", "--locked", "-p", "vela", "--features", "headless"]
 
 [tasks.desktop-clippy]
 command = "cargo"
-args = ["clippy", "--locked", "-p", "clash-verge", "--no-deps", "--all-targets", "--all-features", "--", "-D", "warnings"]
+args = ["clippy", "--locked", "-p", "vela", "--no-deps", "--all-targets", "--all-features", "--", "-D", "warnings"]
 
 [tasks.desktop-test]
 command = "cargo"
-args = ["test", "--locked", "-p", "clash-verge", "--all-features", "--tests"]
+args = ["test", "--locked", "-p", "vela", "--all-features", "--tests"]
 
 [tasks.desktop-validate]
 dependencies = ["desktop-check", "desktop-clippy", "desktop-test"]

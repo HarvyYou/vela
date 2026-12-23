@@ -161,7 +161,7 @@ async function updateCargoLockVersion(newVersion) {
     ? newVersion.slice(1)
     : newVersion
   const packageVersionPattern =
-    /(\[\[package\]\]\r?\nname = "clash-verge"\r?\nversion = )"[^"]+"/
+    /(\[\[package\]\]\r?\nname = "vela"\r?\nversion = )"[^"]+"/
 
   try {
     const data = await fs.readFile(cargoLockPath, 'utf8')
@@ -171,7 +171,7 @@ async function updateCargoLockVersion(newVersion) {
     )
 
     if (updatedData === data) {
-      throw new Error('clash-verge package entry was not found in Cargo.lock')
+      throw new Error('vela package entry was not found in Cargo.lock')
     }
 
     await fs.writeFile(cargoLockPath, updatedData, 'utf8')

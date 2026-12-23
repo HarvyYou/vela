@@ -71,8 +71,8 @@ import {
 import { debugLog } from '@/utils/debug'
 import { compareByDelay, DEFAULT_DELAY_TIMEOUT } from '@/utils/delay'
 
-const STORAGE_KEY_GROUP = 'clash-verge-selected-proxy-group'
-const STORAGE_KEY_SORT_TYPE = 'clash-verge-proxy-sort-type'
+const STORAGE_KEY_GROUP = 'vela-selected-proxy-group'
+const STORAGE_KEY_SORT_TYPE = 'vela-proxy-sort-type'
 
 const AUTO_CHECK_DEFAULT_INTERVAL_MINUTES = 5
 const AUTO_CHECK_INITIAL_DELAY_MS = 100

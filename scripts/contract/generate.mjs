@@ -19,7 +19,7 @@ try {
     [
       'run',
       '-p',
-      'clash-verge',
+      'vela',
       '--example',
       'frontend-contract',
       '--features',

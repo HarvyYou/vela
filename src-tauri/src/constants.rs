@@ -1,16 +1,16 @@
 use std::time::Duration;
 
 pub mod network {
-    pub const DEFAULT_EXTERNAL_CONTROLLER: &str = "127.0.0.1:9097";
+    pub const DEFAULT_EXTERNAL_CONTROLLER: &str = "127.0.0.1:41879";
 
     pub mod ports {
         #[cfg(not(target_os = "windows"))]
-        pub const DEFAULT_REDIR: u16 = 7895;
+        pub const DEFAULT_REDIR: u16 = 41871;
         #[cfg(target_os = "linux")]
-        pub const DEFAULT_TPROXY: u16 = 7896;
-        pub const DEFAULT_MIXED: u16 = 7897;
-        pub const DEFAULT_SOCKS: u16 = 7898;
-        pub const DEFAULT_HTTP: u16 = 7899;
+        pub const DEFAULT_TPROXY: u16 = 41872;
+        pub const DEFAULT_MIXED: u16 = 41873;
+        pub const DEFAULT_SOCKS: u16 = 41874;
+        pub const DEFAULT_HTTP: u16 = 41875;
     }
 }
 
@@ -53,8 +53,8 @@ pub mod profile {
 }
 
 pub mod files {
-    pub const RUNTIME_CONFIG: &str = "clash-verge.yaml";
-    pub const CHECK_CONFIG: &str = "clash-verge-check.yaml";
+    pub const RUNTIME_CONFIG: &str = "vela.yaml";
+    pub const CHECK_CONFIG: &str = "vela-check.yaml";
     pub const DNS_CONFIG: &str = "dns_config.yaml";
     pub const WINDOW_STATE: &str = "window_state.json";
 }

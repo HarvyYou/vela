@@ -193,7 +193,7 @@ mod tests {
 
         let cases: [(IVerge, &[Effect]); 9] = [
             (
-                verge_patch(|p| p.verge_mixed_port = Some(27899)),
+                verge_patch(|p| p.verge_mixed_port = Some(241875)),
                 &[Effect::RestartCore],
             ),
             (

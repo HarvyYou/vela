@@ -782,7 +782,7 @@ mod tests {
     fn guarded_proxy() -> MacosProxyConfig {
         MacosProxyConfig::Global {
             host: "127.0.0.1".to_owned(),
-            port: 7897,
+            port: 41873,
             bypass: "localhost".to_owned(),
         }
     }
@@ -983,13 +983,13 @@ mod tests {
 
         let endpoint = || sysproxy::ProxyEndpoint {
             host: "127.0.0.1".to_owned(),
-            port: 7897,
+            port: 41873,
             enable: true,
             switched_on: true,
         };
         let target = MacosProxyConfig::Global {
             host: "127.0.0.1".to_owned(),
-            port: 7897,
+            port: 41873,
             bypass: "localhost,example.org".to_owned(),
         };
         let mut global = sysproxy::ProxySnapshot {
@@ -1000,9 +1000,9 @@ mod tests {
             ..Default::default()
         };
         assert!(!rpc_called(&target, Some(&global)).await);
-        global.https.port = 7898;
+        global.https.port = 41874;
         assert!(rpc_called(&target, Some(&global)).await);
-        global.https.port = 7897;
+        global.https.port = 41873;
         for bypass in [
             "example.org,localhost",
             "localhost,example.org,localhost",
@@ -1146,13 +1146,13 @@ mod tests {
             ..IVerge::default()
         };
 
-        let proxy = service_proxy_config(&verge, 7897, 3333).unwrap_or_else(|_| unreachable!());
+        let proxy = service_proxy_config(&verge, 41873, 3333).unwrap_or_else(|_| unreachable!());
         let MacosProxyConfig::Global { host, port, bypass } = proxy else {
             unreachable!();
         };
 
         assert_eq!(host, "127.0.0.1");
-        assert_eq!(port, 7897);
+        assert_eq!(port, 41873);
         assert!(bypass.len() <= 8192);
         assert!(bypass.is_char_boundary(bypass.len()));
 
@@ -1161,7 +1161,7 @@ mod tests {
             ..verge
         };
         assert_eq!(
-            service_proxy_config(&pac_verge, 7897, 3333).unwrap_or_else(|_| unreachable!()),
+            service_proxy_config(&pac_verge, 41873, 3333).unwrap_or_else(|_| unreachable!()),
             MacosProxyConfig::Pac {
                 url: "http://127.0.0.1:3333/commands/pac".to_owned()
             }

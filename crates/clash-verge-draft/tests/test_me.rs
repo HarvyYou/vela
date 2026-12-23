@@ -20,7 +20,7 @@ struct Config {
 fn edits_can_be_committed_or_discarded() {
     let draft = Draft::new(Config {
         enabled: false,
-        port: 7897,
+        port: 41873,
     });
 
     draft.edit_draft(|config| config.enabled = true);
@@ -31,7 +31,7 @@ fn edits_can_be_committed_or_discarded() {
 
     draft.edit_draft(|config| config.port = 9090);
     draft.discard();
-    assert_eq!(draft.latest_arc().port, 7897);
+    assert_eq!(draft.latest_arc().port, 41873);
 }
 
 #[tokio::test]
@@ -80,13 +80,13 @@ async fn async_update_rejects_a_changed_committed_value() -> Result<(), Box<dyn 
     };
 
     started.notified().await;
-    draft.edit_draft(|config| config.port = 7897);
+    draft.edit_draft(|config| config.port = 41873);
     draft.apply();
     finish.notify_one();
 
     assert_eq!(update.await?, Err(DraftConflict));
     assert!(!draft.data_arc().enabled);
-    assert_eq!(draft.data_arc().port, 7897);
+    assert_eq!(draft.data_arc().port, 41873);
     Ok(())
 }
 

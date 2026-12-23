@@ -8,7 +8,7 @@ pub struct SubscriptionLink<'a> {
 }
 
 pub fn decode_subscription_link(link: &Url) -> Option<SubscriptionLink<'_>> {
-    if !matches!(link.scheme(), "clash" | "clash-verge") {
+    if !matches!(link.scheme(), "clash" | "vela" | "clash-verge") {
         return None;
     }
 
