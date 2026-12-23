@@ -18,20 +18,22 @@ permissions:
   contents: read
 
 concurrency:
-  group: build-vela-${{ github.ref }}
-  cancel-in-progress: true
+  group: build-vela-${{ github.ref }}-${{ github.run_id }}
+  cancel-in-progress: false
 
 jobs:
   macos:
     name: Build macOS (${{ matrix.target }})
     if: ${{ inputs.macos }}
-    runs-on: macos-latest
+    runs-on: ${{ matrix.os }}
     strategy:
       fail-fast: false
       matrix:
-        target:
-          - aarch64-apple-darwin
-          - x86_64-apple-darwin
+        include:
+          - target: aarch64-apple-darwin
+            os: macos-latest
+          - target: x86_64-apple-darwin
+            os: macos-15-intel
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v7
