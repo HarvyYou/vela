@@ -13,6 +13,15 @@ on:
         required: false
         type: boolean
         default: true
+      macos_arch:
+        description: 'macOS 架构'
+        required: false
+        type: choice
+        default: both
+        options:
+          - both
+          - arm64
+          - x64
 
 permissions:
   contents: read
@@ -24,7 +33,7 @@ concurrency:
 jobs:
   macos:
     name: Build macOS (${{ matrix.target }})
-    if: ${{ inputs.macos }}
+    if: ${{ inputs.macos && (inputs.macos_arch == 'both' || inputs.macos_arch == matrix.arch) }}
     runs-on: ${{ matrix.os }}
     strategy:
       fail-fast: false
@@ -32,8 +41,10 @@ jobs:
         include:
           - target: aarch64-apple-darwin
             os: macos-15
+            arch: arm64
           - target: x86_64-apple-darwin
             os: macos-26-intel
+            arch: x64
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v7
