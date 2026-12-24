@@ -139,7 +139,7 @@ export const LayoutSidebar = (props: LayoutSidebarProps) => {
             }}
             inheritViewBox
           />
-          <LogoSvg fill={isDark ? 'white' : 'black'} />
+          <LogoSvg sx={{ color: isDark ? 'white' : 'black' }} />
         </div>
         <UpdateButton className="the-newbtn" />
       </div>

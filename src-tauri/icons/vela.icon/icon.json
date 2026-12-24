@@ -11,7 +11,7 @@
           "fill": "automatic",
           "glass": true,
           "hidden": false,
-          "image-name": "ClashVergeCat.svg",
+          "image-name": "VelaCat.svg",
           "name": "Cat",
           "position": {
             "scale": 2.9,
@@ -44,7 +44,7 @@
             }
           ],
           "hidden": false,
-          "image-name": "ClashVergeCircle.svg",
+          "image-name": "VelaCircle.svg",
           "name": "Circle",
           "position": {
             "scale": 2.9,
