@@ -72,6 +72,19 @@ jobs:
           pnpm i
           pnpm run prebuild ${{ env.TARGET }}
 
+      - name: Compile macOS app icon (Icon Composer)
+        run: |
+          mkdir -p "$RUNNER_TEMP/icon-build"
+          xcrun actool \
+            --compile "$RUNNER_TEMP/icon-build" \
+            --platform macosx \
+            --minimum-deployment-target 26.0 \
+            --app-icon vela \
+            --output-partial-info-plist "$RUNNER_TEMP/icon-build/partial-info.plist" \
+            src-tauri/icons/vela.icon
+          cp "$RUNNER_TEMP/icon-build/Assets.car" src-tauri/icons/Assets.car
+          ls -la src-tauri/icons/Assets.car
+
       - name: Tauri build
         env:
           NODE_OPTIONS: '--max_old_space_size=4096'

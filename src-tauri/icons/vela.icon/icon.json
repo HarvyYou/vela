@@ -1,5 +1,4 @@
 {
-  "features": ["refractivity", "specular-location"],
   "fill": {
     "automatic-gradient": "extended-gray:1.00000,1.00000"
   },
@@ -29,7 +28,6 @@
       }
     },
     {
-      "blur-material": 0.5,
       "layers": [
         {
           "blend-mode": "normal",
@@ -57,16 +55,10 @@
         "scale": 1,
         "translation-in-points": [0, 0]
       },
-      "refractivity": {
-        "depth": 0,
-        "enabled": true,
-        "strength": 0.5
-      },
       "shadow": {
         "kind": "neutral",
         "opacity": 0.5
       },
-      "specular": "outside",
       "translucency": {
         "enabled": true,
         "value": 0.25
